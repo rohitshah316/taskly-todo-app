@@ -15,6 +15,8 @@ import {
   ListTodo,
   Target,
   CheckCheck,
+  LogOut,
+  CheckCircle,
 } from "lucide-react";
 
 import Link from "next/link";
@@ -121,7 +123,43 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <div className="mx-auto max-w-7xl space-y-8 p-5 md:p-8">
+          <nav className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/80 px-5 py-4 shadow-lg">
+  {/* Logo */}
+  <Link href="/dashboard" className="flex items-center gap-2">
+    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500">
+      <CheckCircle size={21} className="text-white" />
+    </div>
+    <span className="text-lg font-bold tracking-tight text-white">
+      Taskly.
+    </span>
+  </Link>
 
+  {/* Navigation Links */}
+  <div className="hidden items-center gap-6 md:flex">
+    <Link
+      href="/dashboard"
+      className="text-sm font-medium text-blue-400 transition hover:text-blue-300"
+    >
+      Dashboard
+    </Link>
+
+    <Link
+      href="/todos"
+      className="text-sm font-medium text-slate-400 transition hover:text-white"
+    >
+      My Tasks
+    </Link>
+  </div>
+
+  {/* Logout Button */}
+  <button
+    // onClick={() => signOut({ callbackUrl: "/login" })}
+    className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
+  >
+    <LogOut size={17} />
+    Logout
+  </button>
+</nav>
         {/* Welcome Section */}
         <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
